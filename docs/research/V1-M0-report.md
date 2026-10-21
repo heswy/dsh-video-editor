@@ -120,6 +120,7 @@
 - 剩余待确认：① 发送后文本是否序列化为 `@[kind](dshvideo:...)`；② 插入 chip 后刷新页面草稿是否恢复；③ 插件 Host 路由 fetch（Phase B）；④ 与官方 `@file/@session` 共存/`@"` 行为。
 - 风险：`inputTriggers` 为内部 API、无 semver；`appearance` 仅 `session|file|folder`；chip 草稿兼容失败会静默丢草稿；停用插件后含 chip 草稿无法发送（需产品兜底）。
 
+- **发送后模型行为（2026-10-21，补充，用户截图）**：spike 引用指向 fake 项目 `spike-demo`，模型调用 `video_engine` 得到 `E_PROJECT_NOT_FOUND`，随后用宿主原生 `ask_user_question` 卡片追问（长篇解释“你发来了两个引用…项目未注册…合成格式只支持内联 SVG/HTML/CSS…你想让我做什么”）。用户反馈：卡片丑、按钮点不到、看不懂。结论（M5 必须）：① 引用先 `timeline.resolve` 到真实项目/稳定 ID，再决定动作；② system prompt 说明 token 语义；③ 解析失败给**一行 typed 提示 + 重选入口**，不要长篇追问卡片；④ 在嵌入会话中验证 `ask_user_question` 卡片交互（按钮/选项可点），必要时用产品自有简洁确认 UI 替代；⑤ 不把内部实现约束倒给用户。证据：`artifacts/v1/evidence/m0-06-atspike-send-followup.webp`。
 - **真实发送发现（2026-10-21，Phase A 补充）**：首次发送后用户消息 bubble 显示 `c-01)` / `a-bgm)`。根因是 spike 用 markdown-link 形态 `@[clip](dshvideo:...)` 作为序列化文本，命中宿主 `@file` userText 规则（`/(?<!\S)(@"[^"\n]+"|@[^\s]+)/gu`），被当作文件路径、label 取最后一段。**产品 M5 约束**：序列化文本不得与宿主 @file 语法冲突（行内代码 token 或注册自定义 `userText` chip 规则）；spike v2 已修正，产品在 M5 候选复验。
 
 ### 2.8 M0-07 音频链路（✅）
@@ -151,7 +152,7 @@
 ## 4. 未验证清单
 
 - 真实 DSH sandbox iframe 内媒体/音频自动播放与可听性（需 M1 候选真机）。
-- @ 引用发送序列化、刷新草稿恢复、Host 路由 Phase B/C、停用插件后 chip 行为。
+- @ 引用发送序列化、刷新草稿恢复、Host 路由 Phase B/C、停用插件后 chip 行为；嵌入会话内 `ask_user_question` 卡片按钮可点性（用户反馈疑似不可点，需真机复现）。
 - 多 Scene 工程拆分/移动、非零 startFrame scene 的时间偏移方案。
 - 2–8 GiB 工程、cold cache、Windows/exFAT/FAT、GPU 加速、并发渲染。
 - 千问 Fun-Music（邀测 403）、长旁白分段、内容审核/失败重试的真实表现。
