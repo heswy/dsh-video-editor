@@ -1,0 +1,76 @@
+{
+  "note": "M0-07 千问云 TTS 逐字时间戳样例（完整 56 条见 /tmp/v1-m0/audio/timestamps.json，不入库）",
+  "model": "qwen-audio-3.1-tts-flash",
+  "textChars": 62,
+  "wordCount": 56,
+  "firstWordMs": 160,
+  "lastWordEndMs": 12320,
+  "audioBytes": 606764,
+  "usage": null,
+  "words": [
+    {
+      "id": "0-1-清",
+      "text": "清",
+      "beginMs": 160,
+      "endMs": 320,
+      "beginIndex": 0,
+      "endIndex": 1
+    },
+    {
+      "id": "1-2-晨",
+      "text": "晨",
+      "beginMs": 320,
+      "endMs": 480,
+      "beginIndex": 1,
+      "endIndex": 2
+    },
+    {
+      "id": "2-3-的",
+      "text": "的",
+      "beginMs": 480,
+      "endMs": 640,
+      "beginIndex": 2,
+      "endIndex": 3
+    },
+    {
+      "id": "3-4-阳",
+      "text": "阳",
+      "beginMs": 640,
+      "endMs": 720,
+      "beginIndex": 3,
+      "endIndex": 4
+    },
+    {
+      "id": "4-5-光",
+      "text": "光",
+      "beginMs": 720,
+      "endMs": 960,
+      "beginIndex": 4,
+      "endIndex": 5
+    },
+    {
+      "id": "5-6-洒",
+      "text": "洒",
+      "beginMs": 960,
+      "endMs": 1200,
+      "beginIndex": 5,
+      "endIndex": 6
+    },
+    {
+      "id": "6-7-在",
+      "text": "在",
+      "beginMs": 1200,
+      "endMs": 1280,
+      "beginIndex": 6,
+      "endIndex": 7
+    },
+    {
+      "id": "7-8-窗",
+      "text": "窗",
+      "beginMs": 1280,
+      "endMs": 1520,
+      "beginIndex": 7,
+      "endIndex": 8
+    }
+  ]
+}

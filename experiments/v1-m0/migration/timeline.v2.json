@@ -1,0 +1,38 @@
+{
+  "schema": "dsh-video/timeline@1",
+  "projectId": "legacy-proj-mvhecao6-54fd712a",
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "durationFrames": 450
+  },
+  "assets": [
+    {
+      "assetId": "as_4d8a86c4",
+      "kind": "html-overlay",
+      "path": "overlays/4d8a86c4db71e36ee63702605cff59b1c2ac0439b4746ff9c3b8d0126ac4843c.html",
+      "sha256": "4d8a86c4db71e36ee63702605cff59b1c2ac0439b4746ff9c3b8d0126ac4843c"
+    }
+  ],
+  "tracks": [
+    {
+      "trackId": "tr_v1",
+      "kind": "video",
+      "name": "画面",
+      "clips": [
+        {
+          "clipId": "cl_legacy0001",
+          "kind": "composition",
+          "startFrame": 0,
+          "durationFrames": 450,
+          "label": "整篇遗留 composition（scene HTML 透传）",
+          "overlay": {
+            "sha256": "4d8a86c4db71e36ee63702605cff59b1c2ac0439b4746ff9c3b8d0126ac4843c",
+            "path": "overlays/4d8a86c4db71e36ee63702605cff59b1c2ac0439b4746ff9c3b8d0126ac4843c.html"
+          }
+        }
+      ]
+    }
+  ]
+}

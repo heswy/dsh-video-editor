@@ -1,0 +1,18 @@
+[
+  {
+    "project": "/tmp/v1-m0/migration-rerun/ws",
+    "ok": true,
+    "width": 1280,
+    "height": 720,
+    "sdkDuration": 15,
+    "declaredDuration": 15
+  },
+  {
+    "project": "/tmp/v1-m0/migration-rerun/master",
+    "ok": true,
+    "width": 1280,
+    "height": 720,
+    "sdkDuration": 15,
+    "declaredDuration": 15
+  }
+]

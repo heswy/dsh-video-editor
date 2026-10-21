@@ -1,0 +1,120 @@
+{
+  "measuredAt": "2026-10-21 (Asia/Shanghai), M0-07",
+  "env": {
+    "node": "v24.14.0",
+    "ffmpeg": "8.0.1",
+    "hyperframes": "0.8.167",
+    "chrome": "system",
+    "workers": 1,
+    "gpu": "software"
+  },
+  "tts": {
+    "qianwenNonStreaming": {
+      "ok": true,
+      "requestMs": 1682,
+      "downloadMs": 391,
+      "totalMs": 2073,
+      "audioBytes": 606764,
+      "durationSec": 12.64,
+      "codec": "pcm_s16le",
+      "sampleRate": 24000,
+      "channels": 1,
+      "usage": {
+        "input_tokens": 62,
+        "output_tokens": 158,
+        "total_tokens": 220,
+        "characters": 118
+      },
+      "costCny": 0.001989
+    },
+    "qianwenStreaming": {
+      "ok": true,
+      "totalMs": 1277,
+      "firstByteMs": 400,
+      "events": {
+        "result": 27
+      },
+      "words": 56,
+      "firstWordMs": 160,
+      "lastWordEndMs": 12320,
+      "audioBytes": 606764,
+      "usageReturned": false,
+      "sameBytesAsNonStreaming": true
+    },
+    "sayTingting": {
+      "ok": true,
+      "sayMs": 1173,
+      "aiffToM4aMs": 286,
+      "aiffDurationSec": 13.461134,
+      "m4aDurationSec": 13.461,
+      "aiffBytes": 597732,
+      "m4aBytes": 185257,
+      "costCny": 0
+    }
+  },
+  "render": {
+    "variantsMs": {
+      "a.html": 25427,
+      "a2.html": 25123,
+      "b.html": 25573,
+      "c.html": 23739,
+      "e.html": 23359
+    },
+    "output": {
+      "video": "h264 1280x720 30fps",
+      "audio": "aac 48000Hz stereo",
+      "durationSec": 10
+    }
+  },
+  "checks": {
+    "mediaElementOffsetSec": {
+      "expected": 4,
+      "measuredToneOnset": 4.000042,
+      "errorMs": 0.042
+    },
+    "avOffsetAtBeep5s": {
+      "beepOnset": 5.000021,
+      "flashPtsTimes": [
+        5,
+        5.133333
+      ],
+      "offsetMs": "<= 33 (1 frame)"
+    },
+    "dataVolume025": {
+      "measuredDeltaDb": -12
+    },
+    "fadeInOut": {
+      "windowVsSteadyDb": -9.9,
+      "note": "0.5s fades on 2s tone; -40dB span shortened 0.16s each side"
+    },
+    "narrationStartAt2s": {
+      "preWindowMeanDb": -91,
+      "voiceDetectedFromSec": 2.09
+    },
+    "mixVideoAudioPlusNarration": {
+      "audioCountInLog": 2,
+      "beepWindowMeanDb_E": -10.9,
+      "A": -10.5,
+      "narrationOnlyE2": -15.4
+    },
+    "loudnessLufs": {
+      "A_videoOnly": -11.5,
+      "B_toneOnly": -19.4,
+      "E_videoPlusVoice": -16.7
+    },
+    "truePeakDbfs": {
+      "A": -4.4,
+      "B": -18,
+      "E": -1.5
+    },
+    "loudnormDryRunOnE": {
+      "inputI": -20.14,
+      "inputTp": -1.55,
+      "outputI": -14.79,
+      "outputTp": -1.5,
+      "normalizationType": "dynamic",
+      "targetOffset": 0.79
+    },
+    "audioFailuresDiagnostics": 0
+  }
+}

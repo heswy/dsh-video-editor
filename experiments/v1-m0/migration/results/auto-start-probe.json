@@ -1,0 +1,43 @@
+{
+  "probe": "nested-composition-time-semantics",
+  "hyperframes": "0.8.167",
+  "note": "manual probe, not part of run-all; frames under /tmp/v1-m0/migration/",
+  "cases": [
+    {
+      "case": "negative-start(1s) @ master 0.5s vs original 0.5s",
+      "a": "before/at-0.5s.png",
+      "b": "negative-frames/at-0.5s.png",
+      "ssim": 2e-06
+    },
+    {
+      "case": "negative-start(1s) @ master 3.5s vs original 3.5s",
+      "a": "before/at-3.5s.png",
+      "b": "negative-frames/at-3.5s.png",
+      "ssim": 0.999999
+    },
+    {
+      "case": "negative-start(1s) @ master 3.5s vs original 2.5s",
+      "a": "before-extra/at-2.5s.png",
+      "b": "negative-frames/at-3.5s.png",
+      "ssim": 0.868796
+    },
+    {
+      "case": "auto-start(true)+start=1s @ master 3.5s vs original 3.5s",
+      "a": "before/at-3.5s.png",
+      "b": "auto-start-frames/at-3.5s.png",
+      "ssim": 0.999999
+    },
+    {
+      "case": "auto-start(true)+start=1s @ master 3.5s vs original 2.5s",
+      "a": "before-extra/at-2.5s.png",
+      "b": "auto-start-frames/at-3.5s.png",
+      "ssim": 0.868796
+    },
+    {
+      "case": "original 3.5s vs original 2.5s (phase sensitivity)",
+      "a": "before-extra/at-2.5s.png",
+      "b": "before/at-3.5s.png",
+      "ssim": 0.868795
+    }
+  ]
+}

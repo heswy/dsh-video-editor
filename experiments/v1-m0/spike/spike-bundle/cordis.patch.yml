@@ -1,0 +1,9 @@
+# dsh-video-atspike — M0-06 一次性 spike bundle 层。
+#
+# 与产品的 dsh-video 完全独立：不同包名、不同行 id、不同 client module id。
+# 目的只有一个：在真实 DSH 上验证第三方 bundle 能否通过 ctx.inputTriggers
+# 注册原生 Composer 的 `@` source。验证后整包停用/删除即可回滚。
+- insert:
+    - id: dsh-video-atspike
+      name: 'dsh-video-atspike'
+      config: {}

@@ -1,0 +1,16 @@
+<template id="subscene-template">
+  <div data-composition-id="subscene" data-width="960" data-height="540"
+       style="position:absolute;inset:0;width:960px;height:540px">
+    <div class="badge">SUB-OK</div>
+    <style>
+      [data-composition-id="subscene"] .badge{position:absolute;left:60px;top:60px;padding:18px 36px;
+        background:#00e5a0;color:#00281e;font:700 48px/1.2 sans-serif;border-radius:12px}
+    </style>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo('.badge', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(2)' }, 0);
+      tl.to('.badge', { opacity: 0, duration: 0.4 }, 1.6);
+      window.__timelines['subscene'] = tl;
+    </script>
+  </div>
+</template>

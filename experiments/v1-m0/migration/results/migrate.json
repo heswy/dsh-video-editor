@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "source": "/Users/orange/Orange Field/Matterhorn/dsh-video-editor-worktrees/artifacts/p2-b/staging-alpha10-1cceb96/projects/proj-mvhecao6-54fd712a",
+  "work": "/tmp/v1-m0/migration-rerun",
+  "sourceSha256": "492dfbf03809f24e6c9cd298871a5d7eb55d03582a5565e72c2d434a3cce0a4b",
+  "overlaySha256": "4d8a86c4db71e36ee63702605cff59b1c2ac0439b4746ff9c3b8d0126ac4843c",
+  "overlayPath": "overlays/4d8a86c4db71e36ee63702605cff59b1c2ac0439b4746ff9c3b8d0126ac4843c.html",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "durationSec": 15,
+  "durationFrames": 450,
+  "master": "/tmp/v1-m0/migration-rerun/master",
+  "negative": [
+    "/tmp/v1-m0/migration-rerun/negative-start",
+    "/tmp/v1-m0/migration-rerun/negative-duration"
+  ],
+  "sourceUnchanged": true
+}

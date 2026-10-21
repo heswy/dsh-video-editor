@@ -1,0 +1,79 @@
+{
+  "before": "/tmp/v1-m0/migration-rerun/before",
+  "after": "/tmp/v1-m0/migration-rerun/negative-start-frames",
+  "ffmpeg": "/opt/homebrew/bin/ffmpeg",
+  "frames": [
+    {
+      "time": 0.5,
+      "file": "at-0.5s.png",
+      "beforeSha256": "479887f773288343c3f10e0dbd7bdd1fe5d708e7bfc66477fb0419fce504d3da",
+      "afterSha256": "7a5175f59992a07616d58b06a310b2a3909c43df6d406a736ef54995563a09ed",
+      "byteIdentical": false,
+      "beforePng": {
+        "width": 1280,
+        "height": 720
+      },
+      "afterPng": {
+        "width": 1280,
+        "height": 720
+      },
+      "dimensionsMatch": true,
+      "ssim": 0.000002
+    },
+    {
+      "time": 3.5,
+      "file": "at-3.5s.png",
+      "beforeSha256": "48ae66997167c65a3cadaf5769ff0d937f27bea630ef8dcf73301012b3dec8aa",
+      "afterSha256": "112525d5303f766b90172953609374f6f8812b0d5335d602f1cf970e4212d6e8",
+      "byteIdentical": false,
+      "beforePng": {
+        "width": 1280,
+        "height": 720
+      },
+      "afterPng": {
+        "width": 1280,
+        "height": 720
+      },
+      "dimensionsMatch": true,
+      "ssim": 0.999999
+    },
+    {
+      "time": 6.5,
+      "file": "at-6.5s.png",
+      "beforeSha256": "2b0c465cd0d710f180eb88b29880b7f2b93b8231e0f469a5ab2b7b653fcdcfed",
+      "afterSha256": "a5cf120bed1d704280a7a67b47c91a4594277df958fb7a1bd95b479d1f761548",
+      "byteIdentical": false,
+      "beforePng": {
+        "width": 1280,
+        "height": 720
+      },
+      "afterPng": {
+        "width": 1280,
+        "height": 720
+      },
+      "dimensionsMatch": true,
+      "ssim": 0.999999
+    },
+    {
+      "time": 12.5,
+      "file": "at-12.5s.png",
+      "beforeSha256": "c0e253b21b6f21c5379dcc3263e0c1654534500867f370bec1b7628021865b3e",
+      "afterSha256": "231774628afbc9e51addca750515398b05dc6c28da62268b5a722ac6834e3ced",
+      "byteIdentical": false,
+      "beforePng": {
+        "width": 1280,
+        "height": 720
+      },
+      "afterPng": {
+        "width": 1280,
+        "height": 720
+      },
+      "dimensionsMatch": true,
+      "ssim": 0.999999
+    }
+  ],
+  "allByteIdentical": false,
+  "allDimensionsMatch": true,
+  "minSsim": 0.000002,
+  "meanSsim": 0.74999975
+}

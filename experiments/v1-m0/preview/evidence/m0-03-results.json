@@ -1,0 +1,1871 @@
+{
+  "meta": {
+    "generatedAt": "2026-10-21T06:55:54.566Z",
+    "node": "v24.14.0",
+    "puppeteer": "25.14.0",
+    "chromePath": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "mediaDir": "/tmp/v1-m0/media",
+    "primaryOrigin": "http://127.0.0.1:49797",
+    "noRangeOrigin": "http://127.0.0.1:49798",
+    "harnessNote": "all reads go through CDP Runtime.evaluate with userGesture:false; page.mouse.click is trusted input; puppeteer default --mute-audio means audibility is NOT verified.",
+    "viewport": "900x700 host page, 640x360 sandboxed iframe stage"
+  },
+  "rangeProbes": [
+    {
+      "label": "HEAD no range",
+      "status": 200,
+      "acceptRanges": "bytes",
+      "contentRange": null,
+      "contentLength": "10364222"
+    },
+    {
+      "label": "GET no range",
+      "status": 200,
+      "acceptRanges": "bytes",
+      "contentRange": null,
+      "contentLength": "10364222"
+    },
+    {
+      "label": "GET range 0-1023",
+      "status": 206,
+      "acceptRanges": "bytes",
+      "contentRange": "bytes 0-1023/10364222",
+      "contentLength": "1024"
+    },
+    {
+      "label": "GET open range 10000000-",
+      "status": 206,
+      "acceptRanges": "bytes",
+      "contentRange": "bytes 10000000-10364221/10364222",
+      "contentLength": "364222"
+    },
+    {
+      "label": "GET suffix range -1024",
+      "status": 206,
+      "acceptRanges": "bytes",
+      "contentRange": "bytes 10363198-10364221/10364222",
+      "contentLength": "1024"
+    },
+    {
+      "label": "GET out-of-range 99999999-",
+      "status": 416,
+      "acceptRanges": "bytes",
+      "contentRange": "bytes */10364222",
+      "contentLength": null
+    },
+    {
+      "label": "HEAD range 0-1023",
+      "status": 206,
+      "acceptRanges": "bytes",
+      "contentRange": "bytes 0-1023/10364222",
+      "contentLength": "1024"
+    }
+  ],
+  "policies": {
+    "strict": {
+      "arg": "--autoplay-policy=document-user-activation-required",
+      "chrome": "Chrome/155.0.8059.85",
+      "initialUserActivation": {
+        "isActive": false,
+        "hasBeenActive": false
+      }
+    },
+    "relaxed": {
+      "arg": "--autoplay-policy=no-user-gesture-required",
+      "chrome": "Chrome/155.0.8059.85"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "S0-sandbox-media-baseline",
+      "description": "sandbox=\"allow-scripts\" composition, CSP media-src explicit origin: <video>/<audio> load, muted play, seek 2/10/20s, Range evidence",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 1329,
+      "criteria": {
+        "metadataEvent": true,
+        "sandboxEnforced": true,
+        "videoReadyState": true,
+        "videoDuration30": true,
+        "video1280x720": true,
+        "noMediaError": true,
+        "childUserActivationInitiallyFalse": true,
+        "mutedPlayOk": true,
+        "playing": true,
+        "seek2Ok": true,
+        "seek10Ok": true,
+        "seek20Ok": true,
+        "audioElementLoaded": true,
+        "pauseOk": true,
+        "rangeRequestedByChrome": true,
+        "partialContent206": true
+      },
+      "observations": {
+        "initialSnap": {
+          "origin": "http://127.0.0.1:49797",
+          "isOpaqueOrigin": false,
+          "sandbox": {
+            "sandboxed": true,
+            "localStorageError": "SecurityError: Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag."
+          },
+          "userActivation": {
+            "isActive": false,
+            "hasBeenActive": false
+          },
+          "video": {
+            "readyState": 4,
+            "networkState": 1,
+            "duration": 30,
+            "videoWidth": 1280,
+            "videoHeight": 720,
+            "currentTime": 0,
+            "paused": true,
+            "ended": false,
+            "muted": true,
+            "volume": 1,
+            "error": null,
+            "currentSrc": "http://127.0.0.1:49797/media/clip-30s.mp4"
+          },
+          "audio": {
+            "readyState": 4,
+            "duration": 30,
+            "paused": true,
+            "muted": true,
+            "volume": 1,
+            "error": null
+          }
+        },
+        "afterMutedPlay": {
+          "readyState": 4,
+          "networkState": 1,
+          "duration": 30,
+          "videoWidth": 1280,
+          "videoHeight": 720,
+          "currentTime": 0.000257,
+          "paused": false,
+          "ended": false,
+          "muted": true,
+          "volume": 1,
+          "error": null,
+          "currentSrc": "http://127.0.0.1:49797/media/clip-30s.mp4"
+        },
+        "seek2": {
+          "resultOk": true,
+          "currentTime": 2.000383
+        },
+        "seek10": {
+          "resultOk": true,
+          "currentTime": 10.000289
+        },
+        "seek20": {
+          "resultOk": true,
+          "currentTime": 20.02
+        },
+        "audio": {
+          "readyState": 4,
+          "duration": 30,
+          "paused": true,
+          "muted": true,
+          "volume": 1,
+          "error": null
+        },
+        "audioMutedPlay": {
+          "ok": false,
+          "name": "NotAllowedError",
+          "message": "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+        },
+        "~audioMutedPlayOk": false,
+        "eventNames": [
+          "video:loadstart",
+          "audio:loadstart",
+          "audio:suspend",
+          "audio:loadedmetadata",
+          "audio:canplay",
+          "video:suspend",
+          "video:loadedmetadata",
+          "video:loadeddata",
+          "video:canplay",
+          "video:canplaythrough",
+          "video:play",
+          "video:playing",
+          "video:play-resolved",
+          "video:seeking",
+          "video:waiting",
+          "video:seeked",
+          "manual:seek-done",
+          "audio:play-rejected",
+          "manual:pause",
+          "video:pause"
+        ],
+        "mediaRequests": {
+          "count": 5,
+          "rangedCount": 5,
+          "statuses": [
+            206
+          ],
+          "sampleRanges": [
+            "bytes=0-",
+            "bytes=0-",
+            "bytes=0-",
+            "bytes=10321920-"
+          ]
+        }
+      },
+      "media": {
+        "count": 5,
+        "rangedCount": 5,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=3407872-",
+          "status": 206,
+          "bytesSent": 6956350
+        }
+      ]
+    },
+    {
+      "id": "S1-autoplay-postmessage-no-gesture",
+      "description": "strict policy + no allow=\"autoplay\": parent postMessage triggers unmuted play() inside sandboxed iframe with no user gesture",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 7,
+      "criteria": {
+        "playRejected": true,
+        "notAllowedError": true,
+        "stillPaused": true
+      },
+      "observations": {
+        "result": {
+          "ok": false,
+          "name": "NotAllowedError",
+          "message": "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+        },
+        "activationBefore": {
+          "isActive": false,
+          "hasBeenActive": false
+        },
+        "snap": {
+          "paused": true,
+          "muted": false,
+          "currentTime": 0
+        }
+      },
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        }
+      ]
+    },
+    {
+      "id": "S2-autoplay-gesture-inside-iframe",
+      "description": "same page after a trusted click inside the sandboxed iframe: unmuted play() via postMessage is now allowed",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 318,
+      "criteria": {
+        "playAllowedAfterGesture": true,
+        "playing": true
+      },
+      "observations": {
+        "activationAfterClick": {
+          "isActive": true,
+          "hasBeenActive": true
+        },
+        "result": {
+          "ok": true
+        },
+        "snap": {
+          "paused": false,
+          "muted": false,
+          "currentTime": 0,
+          "childActivation": {
+            "isActive": true,
+            "hasBeenActive": true
+          }
+        }
+      },
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        }
+      ]
+    },
+    {
+      "id": "S10-parent-gesture-does-not-unlock-iframe",
+      "description": "strict policy: trusted click in the parent document, then postMessage play() inside the sandboxed iframe (no click inside the iframe)",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 341,
+      "criteria": {
+        "parentGestureRejectedForIframe": true,
+        "childStillPaused": true
+      },
+      "observations": {
+        "parentActivation": {
+          "isActive": true,
+          "hasBeenActive": true
+        },
+        "result": {
+          "ok": false,
+          "name": "NotAllowedError",
+          "message": "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+        },
+        "snap": {
+          "paused": true,
+          "muted": false,
+          "childActivation": {
+            "isActive": false,
+            "hasBeenActive": false
+          }
+        },
+        "~childActivationAfterParentClick": {
+          "isActive": false,
+          "hasBeenActive": false
+        }
+      },
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        }
+      ]
+    },
+    {
+      "id": "S3-muted-autoplay-then-unmute",
+      "description": "strict policy: muted autoplay on load (allowed), then unmute without user gesture",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 1236,
+      "criteria": {
+        "mutedAutoplayAllowed": true,
+        "mutedAutoplayPlaying": true,
+        "unmuteCallAccepted": true,
+        "gestureRestoresAudio": true
+      },
+      "observations": {
+        "autoMuted": {
+          "ok": true
+        },
+        "beforeUnmute": {
+          "paused": false,
+          "muted": true,
+          "currentTime": 0.000465
+        },
+        "result": {
+          "ok": true
+        },
+        "afterUnmute": {
+          "paused": true,
+          "muted": false,
+          "currentTime": 0.009721
+        },
+        "~unmutedPlaybackContinues": false,
+        "gestureThenPlay": {
+          "ok": true
+        },
+        "afterGesturePlay": {
+          "paused": false,
+          "muted": false,
+          "currentTime": 0.02
+        }
+      },
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        }
+      ]
+    },
+    {
+      "id": "S4-autoplay-postmessage-with-allow-attr",
+      "description": "strict policy + iframe allow=\"autoplay\": parent postMessage triggers unmuted play() with no gesture",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 110,
+      "criteria": {
+        "metadata": true,
+        "observationRecorded": true
+      },
+      "observations": {
+        "result": {
+          "ok": false,
+          "name": "NotAllowedError",
+          "message": "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+        },
+        "snap": {
+          "paused": true,
+          "muted": false,
+          "currentTime": 0
+        },
+        "~allowAttrAutoplay": false
+      },
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        }
+      ]
+    },
+    {
+      "id": "S9-strict-unmuted-autoplay-on-load",
+      "description": "strict policy: unmuted autoplay from the composition script at load, before any gesture or postMessage",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 121,
+      "criteria": {
+        "rejectedOnLoad": true,
+        "notAllowedError": true,
+        "stillPaused": true
+      },
+      "observations": {
+        "result": {
+          "ok": false,
+          "name": "NotAllowedError",
+          "message": "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+        },
+        "snap": {
+          "paused": true,
+          "muted": false,
+          "currentTime": 0
+        }
+      },
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        }
+      ]
+    },
+    {
+      "id": "S5-parent-audio-fallback",
+      "description": "parent page (plugin panel stand-in) <audio>: play before gesture is rejected, muted play allowed, after a parent-page click unmuted play is allowed",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 310,
+      "criteria": {
+        "rejectedBeforeGesture": true,
+        "notAllowedBeforeGesture": true,
+        "allowedAfterGesture": true
+      },
+      "observations": {
+        "beforeGesture": {
+          "ok": false,
+          "name": "NotAllowedError",
+          "message": "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+        },
+        "mutedPlay": {
+          "ok": false,
+          "name": "NotAllowedError"
+        },
+        "~mutedAudioFallbackOk": false,
+        "afterGesture": {
+          "ok": true
+        }
+      },
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        }
+      ]
+    },
+    {
+      "id": "S6-parent-webaudio-fallback",
+      "description": "parent page: fetch + decodeAudioData (CORS) then AudioContext.resume() gated by user activation",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 3332,
+      "criteria": {
+        "decodeOk": true,
+        "decodeStereoOrMono": true,
+        "runningAfterGesture": true
+      },
+      "observations": {
+        "decode": {
+          "ok": true,
+          "channels": 1,
+          "duration": 30,
+          "sampleRate": 48000,
+          "ctxState": "suspended"
+        },
+        "resumeBeforeGesture": {
+          "ok": true,
+          "ctxState": "suspended",
+          "resumed": false,
+          "timedOut": true
+        },
+        "startBeforeGesture": {
+          "ok": true,
+          "ctxState": "suspended"
+        },
+        "resumeAfterGesture": {
+          "ok": true,
+          "ctxState": "running",
+          "resumed": true
+        }
+      },
+      "media": {
+        "count": 6,
+        "rangedCount": 4,
+        "statuses": [
+          200,
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": null,
+          "status": 200,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": null,
+          "status": 200,
+          "bytesSent": 2880078
+        }
+      ]
+    },
+    {
+      "id": "S7-csp-absent",
+      "description": "composition CSP media-src variant \"absent\": load + muted play",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 2086,
+      "criteria": {
+        "mediaLoaded": true,
+        "mutedPlayOk": true
+      },
+      "observations": {
+        "metadata": true,
+        "mediaErrorEvent": false,
+        "initialSnap": {
+          "readyState": 4,
+          "error": null,
+          "currentSrc": "http://127.0.0.1:49797/media/clip-30s.mp4"
+        },
+        "play": {
+          "ok": true
+        },
+        "afterPlay": {
+          "paused": false,
+          "currentTime": 0.00062,
+          "error": null
+        }
+      },
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "S7-csp-self",
+      "description": "composition CSP media-src variant \"self\": load + muted play",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 2073,
+      "criteria": {
+        "mediaLoaded": true,
+        "mutedPlayOk": true
+      },
+      "observations": {
+        "metadata": true,
+        "mediaErrorEvent": false,
+        "initialSnap": {
+          "readyState": 4,
+          "error": null,
+          "currentSrc": "http://127.0.0.1:49797/media/clip-30s.mp4"
+        },
+        "play": {
+          "ok": true
+        },
+        "afterPlay": {
+          "paused": false,
+          "currentTime": 0.000572,
+          "error": null
+        }
+      },
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "S7-csp-star",
+      "description": "composition CSP media-src variant \"star\": load + muted play",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 2053,
+      "criteria": {
+        "mediaLoaded": true,
+        "mutedPlayOk": true
+      },
+      "observations": {
+        "metadata": true,
+        "mediaErrorEvent": false,
+        "initialSnap": {
+          "readyState": 4,
+          "error": null,
+          "currentSrc": "http://127.0.0.1:49797/media/clip-30s.mp4"
+        },
+        "play": {
+          "ok": true
+        },
+        "afterPlay": {
+          "paused": false,
+          "currentTime": 0.000478,
+          "error": null
+        }
+      },
+      "media": {
+        "count": 5,
+        "rangedCount": 5,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=229376-",
+          "status": 206,
+          "bytesSent": 10134846
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "S7-csp-origin",
+      "description": "composition CSP media-src variant \"origin\": load + muted play",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 2064,
+      "criteria": {
+        "mediaLoaded": true,
+        "mutedPlayOk": true
+      },
+      "observations": {
+        "metadata": true,
+        "mediaErrorEvent": false,
+        "initialSnap": {
+          "readyState": 4,
+          "error": null,
+          "currentSrc": "http://127.0.0.1:49797/media/clip-30s.mp4"
+        },
+        "play": {
+          "ok": true
+        },
+        "afterPlay": {
+          "paused": false,
+          "currentTime": 0.000604,
+          "error": null
+        }
+      },
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "S7-csp-defaultself",
+      "description": "composition CSP media-src variant \"defaultself\": load + muted play",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 2029,
+      "criteria": {
+        "mediaLoaded": true,
+        "mutedPlayOk": true
+      },
+      "observations": {
+        "metadata": true,
+        "mediaErrorEvent": false,
+        "initialSnap": {
+          "readyState": 4,
+          "error": null,
+          "currentSrc": "http://127.0.0.1:49797/media/clip-30s.mp4"
+        },
+        "play": {
+          "ok": true
+        },
+        "afterPlay": {
+          "paused": false,
+          "currentTime": 0.000455,
+          "error": null
+        }
+      },
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        }
+      ],
+      "consoleErrors": []
+    },
+    {
+      "id": "S8-no-range-server",
+      "description": "same preview against a server that ignores Range (always 200 full body): load / muted play / seek",
+      "policy": "strict",
+      "pass": true,
+      "error": null,
+      "durationMs": 219,
+      "criteria": {
+        "loaded": true,
+        "mutedPlayOk": true,
+        "seekFrameworkOk": true,
+        "requestsWere200": true
+      },
+      "observations": {
+        "metadata": true,
+        "play": {
+          "ok": true
+        },
+        "seek": {
+          "ok": true
+        },
+        "snap": {
+          "paused": false,
+          "currentTime": 0.000386,
+          "error": null
+        },
+        "mediaRequests": {
+          "count": 3,
+          "rangedCount": 3,
+          "statuses": [
+            200
+          ],
+          "sampleRanges": [
+            "bytes=0-",
+            "bytes=0-",
+            "bytes=0-"
+          ]
+        }
+      },
+      "media": {
+        "count": 3,
+        "rangedCount": 3,
+        "statuses": [
+          200
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 200,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 200,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 200,
+          "bytesSent": 10364222
+        }
+      ]
+    },
+    {
+      "id": "R0-relaxed-autoplay-on-load",
+      "description": "relaxed policy: unmuted autoplay inside sandboxed iframe at load, no gesture",
+      "policy": "relaxed",
+      "pass": true,
+      "error": null,
+      "durationMs": 707,
+      "criteria": {
+        "unmutedAutoplayOk": true,
+        "playing": true
+      },
+      "observations": {
+        "result": {
+          "ok": true
+        },
+        "snap": {
+          "paused": false,
+          "muted": false,
+          "currentTime": 0
+        }
+      },
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        }
+      ]
+    },
+    {
+      "id": "R1-relaxed-postmessage-play",
+      "description": "relaxed policy: unmuted play() inside sandboxed iframe after parent postMessage, no gesture",
+      "policy": "relaxed",
+      "pass": true,
+      "error": null,
+      "durationMs": 187,
+      "criteria": {
+        "playOk": true,
+        "playing": true
+      },
+      "observations": {
+        "result": {
+          "ok": true
+        },
+        "snap": {
+          "paused": false,
+          "muted": false
+        }
+      },
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "mediaRequests": [
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 10364222
+        },
+        {
+          "method": "GET",
+          "path": "/media/bgm-30s.wav",
+          "range": "bytes=0-",
+          "status": 206,
+          "bytesSent": 2880078
+        },
+        {
+          "method": "GET",
+          "path": "/media/clip-30s.mp4",
+          "range": "bytes=10321920-",
+          "status": 206,
+          "bytesSent": 42302
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "id": "S0-sandbox-media-baseline",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 1329,
+      "media": {
+        "count": 5,
+        "rangedCount": 5,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "metadataEvent": true,
+        "sandboxEnforced": true,
+        "videoReadyState": true,
+        "videoDuration30": true,
+        "video1280x720": true,
+        "noMediaError": true,
+        "childUserActivationInitiallyFalse": true,
+        "mutedPlayOk": true,
+        "playing": true,
+        "seek2Ok": true,
+        "seek10Ok": true,
+        "seek20Ok": true,
+        "audioElementLoaded": true,
+        "pauseOk": true,
+        "rangeRequestedByChrome": true,
+        "partialContent206": true
+      }
+    },
+    {
+      "id": "S1-autoplay-postmessage-no-gesture",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 7,
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "playRejected": true,
+        "notAllowedError": true,
+        "stillPaused": true
+      },
+      "errorName": "NotAllowedError"
+    },
+    {
+      "id": "S2-autoplay-gesture-inside-iframe",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 318,
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "playAllowedAfterGesture": true,
+        "playing": true
+      }
+    },
+    {
+      "id": "S10-parent-gesture-does-not-unlock-iframe",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 341,
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "parentGestureRejectedForIframe": true,
+        "childStillPaused": true
+      },
+      "errorName": "NotAllowedError"
+    },
+    {
+      "id": "S3-muted-autoplay-then-unmute",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 1236,
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "mutedAutoplayAllowed": true,
+        "mutedAutoplayPlaying": true,
+        "unmuteCallAccepted": true,
+        "gestureRestoresAudio": true
+      }
+    },
+    {
+      "id": "S4-autoplay-postmessage-with-allow-attr",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 110,
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "metadata": true,
+        "observationRecorded": true
+      },
+      "errorName": "NotAllowedError"
+    },
+    {
+      "id": "S9-strict-unmuted-autoplay-on-load",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 121,
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "rejectedOnLoad": true,
+        "notAllowedError": true,
+        "stillPaused": true
+      },
+      "errorName": "NotAllowedError"
+    },
+    {
+      "id": "S5-parent-audio-fallback",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 310,
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "rejectedBeforeGesture": true,
+        "notAllowedBeforeGesture": true,
+        "allowedAfterGesture": true
+      }
+    },
+    {
+      "id": "S6-parent-webaudio-fallback",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 3332,
+      "media": {
+        "count": 6,
+        "rangedCount": 4,
+        "statuses": [
+          200,
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "decodeOk": true,
+        "decodeStereoOrMono": true,
+        "runningAfterGesture": true
+      }
+    },
+    {
+      "id": "S7-csp-absent",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 2086,
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "mediaLoaded": true,
+        "mutedPlayOk": true
+      }
+    },
+    {
+      "id": "S7-csp-self",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 2073,
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "mediaLoaded": true,
+        "mutedPlayOk": true
+      }
+    },
+    {
+      "id": "S7-csp-star",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 2053,
+      "media": {
+        "count": 5,
+        "rangedCount": 5,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "mediaLoaded": true,
+        "mutedPlayOk": true
+      }
+    },
+    {
+      "id": "S7-csp-origin",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 2064,
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "mediaLoaded": true,
+        "mutedPlayOk": true
+      }
+    },
+    {
+      "id": "S7-csp-defaultself",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 2029,
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "mediaLoaded": true,
+        "mutedPlayOk": true
+      }
+    },
+    {
+      "id": "S8-no-range-server",
+      "pass": true,
+      "policy": "strict",
+      "durationMs": 219,
+      "media": {
+        "count": 3,
+        "rangedCount": 3,
+        "statuses": [
+          200
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-"
+        ]
+      },
+      "criteria": {
+        "loaded": true,
+        "mutedPlayOk": true,
+        "seekFrameworkOk": true,
+        "requestsWere200": true
+      }
+    },
+    {
+      "id": "R0-relaxed-autoplay-on-load",
+      "pass": true,
+      "policy": "relaxed",
+      "durationMs": 707,
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "unmutedAutoplayOk": true,
+        "playing": true
+      }
+    },
+    {
+      "id": "R1-relaxed-postmessage-play",
+      "pass": true,
+      "policy": "relaxed",
+      "durationMs": 187,
+      "media": {
+        "count": 4,
+        "rangedCount": 4,
+        "statuses": [
+          206
+        ],
+        "sampleRanges": [
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=0-",
+          "bytes=10321920-"
+        ]
+      },
+      "criteria": {
+        "playOk": true,
+        "playing": true
+      }
+    }
+  ]
+}

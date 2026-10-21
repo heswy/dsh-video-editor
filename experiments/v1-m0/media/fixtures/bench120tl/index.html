@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>M0-02 bench 120s</title>
+<script src="./assets/gsap.min.js"></script>
+<style>html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000}</style></head>
+<body>
+<main id="main" data-composition-id="bench120" data-width="1280" data-height="720" data-fps="30" data-duration="120"
+      style="position:relative;width:1280px;height:720px;overflow:hidden">
+  <!-- 5 media clips, 24s each; clip-120s has flash+beep at source 5/30/60/90 => events at t=1,28,50,74 -->
+  <video id="c1" data-start="0"  data-duration="24" data-media-start="4"  data-track-index="0" src="./assets/clip-120s.mp4" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover" playsinline></video>
+  <video id="c2" data-start="24" data-duration="24" data-media-start="26" data-track-index="0" src="./assets/clip-120s.mp4" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover" playsinline></video>
+  <video id="c3" data-start="48" data-duration="24" data-media-start="58" data-track-index="0" src="./assets/clip-120s.mp4" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover" playsinline></video>
+  <video id="c4" data-start="72" data-duration="24" data-media-start="88" data-track-index="0" src="./assets/clip-120s.mp4" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover" playsinline></video>
+  <video id="c5" data-start="96" data-duration="24" data-media-start="95" data-track-index="0" src="./assets/clip-120s.mp4" style="position:absolute;inset:0;width:1280px;height:720px;object-fit:cover" playsinline></video>
+  <div id="overlay" data-composition-id="overlay" data-composition-src="./overlay.html" data-start="10" data-track-index="2"></div>
+  <audio id="bgm" data-start="0" data-duration="120" data-media-start="0" data-volume="0.35" data-track-index="1" src="./assets/bgm-130s.wav"></audio>
+  <audio id="vo1" data-start="5" data-duration="12" data-media-start="0" data-volume="1" data-track-index="3" src="./assets/narration-12s.wav"></audio>
+  <audio id="vo2" data-start="60" data-duration="12" data-media-start="0" data-volume="1" data-track-index="3" src="./assets/narration-12s.wav"></audio>
+</main>
+<script>const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: 120 }, 0); window.__timelines = { "bench120": tl };</script>
+</body></html>
