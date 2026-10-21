@@ -261,3 +261,24 @@ Autoplay policy to apply to content in the window, can be
 2. **sandbox iframe 内的媒体**：若必须自动播放，由插件自建 iframe 时加 `allow="autoplay"`（插件控制该 iframe 标记；不是改宿主 DOM），或改为主文档 `<audio>` + 画面用 iframe；否则默认假设被拒。
 3. M0-03 必须补的最小真机用例：①Electron 主窗口 unmuted 自动播放；②现有 sandbox 预览 iframe 内 unmuted/muted `play()`；③iframe 加 `allow="autoplay"` 后对比；④外部浏览器 unmuted/muted；⑤蓝牙/外接输出设备切换（未测）；⑥页面无 `Permissions-Policy` 响应头时 iframe 行为是否与 Chromium 语义一致。
 4. 本节的"预计"结论来自静态源码 + 官方 typings，**未在本机运行验证**；sandbox iframe、外部浏览器与真实音频输出设备三项明确写 **需真机 spike 验证**。
+
+
+---
+
+## 11. 真实 DSH 首次发送发现（2026-10-21，Phase A 补充）
+
+用户在真实 DSH 中插入 chip 并发送后，**用户消息气泡显示为 `c-01)` / `a-bgm)` 而不是有意义引用**（截图存 `artifacts/v1/evidence/m0-06-atspike-real-dsh.webp`）。
+
+**根因**：本 spike 原先把 `codec.serialize(ref)` 输出为 markdown-link 形态 `@[clip](dshvideo:clip/spike-demo/c-01)`。宿主 `ui-reference` 注册的 `@file` userText 规则会用 `/(?<!\S)(@"[^"\n]+"|@[^\s]+)/gu` 匹配**任何以 `@` 开头、不含空白的 token**，把整段当成文件路径；chip label 取路径最后一段 → `c-01)`、`a-bgm)`。这不是产品 bug，是「自定义 mention 文本与宿主 @file 语法冲突」。
+
+**修复（spike v2，已改文件）**：
+- `codec.serialize` 改为行内代码包裹的稳定 token：`` `@dshvideo:clip/<project>/<id>` ``；反引号在 `@` 前使 `@file` 规则不匹配，模型仍能读到完整 token。
+- `client-adapters.reference.mjs` 的 `modelMentionFor/fallbackModelText` 同步修正，并加注释。
+- `window.__DSH_ATSPIKE__.lastSerializedText` 可用于 console 核对实际序列化结果。
+
+**产品（M5）正确做法（已写入 V1.0-PLAN M5-02 / DECISIONS D039）**：
+1. 序列化文本必须**避免**与宿主 `@file` 语法冲突（优先行内代码 token，或其它不含裸 `@token` 的稳定形式）。
+2. 若要给用户显示真正的「片段 chip」，需注册 `ctx.uiConversation.userText` 规则 + 自定义 chip 渲染（与官方 `@file` 同机制），而不是依赖宿主把 `@...` 当文件引用。
+3. 模型侧仍由 system prompt + `timeline.resolve` 解析 token；不要依赖用户可见文本。
+
+**复测**：spike staging 已更新为 v2（`/tmp/v1-m0/spike-staging/bundle`）。若需真机复测：DSH 重启（或停用→启用）后重新插入 chip 发送，预期用户消息显示行内代码 token（不再出现 `c-01)`）。不强制；M5 用产品候选 staging 复验即可。

@@ -41,6 +41,7 @@ window.__ModuleLoader__.load({
       serializeFallback: 0,
       candidateErrors: 0,
       lastError: null,
+      lastSerializedText: null,
       registeredSource: null,
     };
     try {
@@ -106,26 +107,35 @@ window.__ModuleLoader__.load({
       return rows;
     }
 
+    // 真实 DSH 发现（2026-10-21）：serialized 文本若以 `@...` 开头且不含空白，会被宿主
+    // 内置 @file userText 规则（/(?<!\S)(@"[^"\n]+"|@[^\s]+)/gu）当成文件引用，
+    // chip 只显示路径最后一段（如 `c-01)` / `a-bgm)`）。因此改用**行内代码**包住稳定
+    // token：反引号在 `@` 前，文件规则不匹配；模型仍能读到完整 token。
+    // 产品侧（M5）应进一步注册 `ctx.uiConversation.userText` 规则渲染自己的 chip。
     function fallbackText(ref) {
-      var text = String(ref == null ? '' : ref).replace(/[\u0000-\u001f\u007f-\u009f]/gu, '').slice(0, 160);
-      return '@dshvideo:unparsed/' + (text || 'invalid');
+      var text = String(ref == null ? '' : ref).replace(/[`\u0000-\u001f\u007f-\u009f]/gu, '').slice(0, 160);
+      return '`@dshvideo:unparsed/' + (text || 'invalid') + '`';
     }
 
     function modelMention(ref) {
       var match = /^dshvideo:(clip|asset|scene|range)\/([^/]+)\/([^?]*)/u.exec(String(ref == null ? '' : ref));
       if (match === null) return fallbackText(ref);
-      return '@[' + match[1] + '](dshvideo:' + match[1] + '/' + match[2] + '/' + match[3] + ')';
+      return '`@dshvideo:' + match[1] + '/' + match[2] + '/' + match[3] + '`';
     }
 
     /** total：绝不 reject，否则 ui-conversation 会拒绝提交并回滚草稿。 */
     function serializeRef(ref) {
       state.serializeCount += 1;
       try {
-        return Promise.resolve(modelMention(ref));
+        var text = modelMention(ref);
+        state.lastSerializedText = text;
+        return Promise.resolve(text);
       } catch (error) {
         state.serializeFallback += 1;
         note(error);
-        return Promise.resolve(fallbackText(ref));
+        var fallback = fallbackText(ref);
+        state.lastSerializedText = fallback;
+        return Promise.resolve(fallback);
       }
     }
 

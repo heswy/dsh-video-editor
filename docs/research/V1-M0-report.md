@@ -120,6 +120,8 @@
 - 剩余待确认：① 发送后文本是否序列化为 `@[kind](dshvideo:...)`；② 插入 chip 后刷新页面草稿是否恢复；③ 插件 Host 路由 fetch（Phase B）；④ 与官方 `@file/@session` 共存/`@"` 行为。
 - 风险：`inputTriggers` 为内部 API、无 semver；`appearance` 仅 `session|file|folder`；chip 草稿兼容失败会静默丢草稿；停用插件后含 chip 草稿无法发送（需产品兜底）。
 
+- **真实发送发现（2026-10-21，Phase A 补充）**：首次发送后用户消息 bubble 显示 `c-01)` / `a-bgm)`。根因是 spike 用 markdown-link 形态 `@[clip](dshvideo:...)` 作为序列化文本，命中宿主 `@file` userText 规则（`/(?<!\S)(@"[^"\n]+"|@[^\s]+)/gu`），被当作文件路径、label 取最后一段。**产品 M5 约束**：序列化文本不得与宿主 @file 语法冲突（行内代码 token 或注册自定义 `userText` chip 规则）；spike v2 已修正，产品在 M5 候选复验。
+
 ### 2.8 M0-07 音频链路（✅）
 
 - 千问云 TTS `qwen-audio-3.1-tts-flash`：12.64s 旁白，非流式总 2.07s（请求 1.68 + 下载 0.39），SSE 1.28s（首字节 400ms）；费用 ≈¥0.002；输出 WAV 24k mono；**SSE 逐字时间戳 56 tokens（160–12320ms）**，两种方式音频字节一致。

@@ -120,23 +120,32 @@ export function decodeRef(ref) {
   }
 }
 
-/** serializeRef 的降级形态：可读、无控制字符、不会让模型完全看不懂来源。 */
+/**
+ * token 用**行内代码**包裹的原因（真实 DSH 2026-10-21 实测）：
+ * 宿主 ui-reference 的 `@file` userText 规则为 `/(-|^)(?<!\S)(@"[^"\n]+"|@[^\s]+)/gu`
+ * 一类语法：任何以 `@` 开头且不含空白的 token 会被当成文件引用渲染，chip label 取路径最后
+ * 一段（markdown-link 形态 `@[clip](dshvideo:...)` 会显示成 `c-01)`）。反引号在 `@` 前使
+ * 该规则不匹配，模型仍能读到完整 token。产品侧 M5 应注册 `ctx.uiConversation.userText`
+ * 规则，把自定义 token 渲染成真正的片段/素材 chip（spike 未做该步）。
+ */
 export function fallbackModelText(ref) {
   const parsed = decodeRef(ref);
-  if (parsed === null) return `@${REF_SCHEME}:unparsed/${sanitizeLabel(String(ref)).slice(0, 64)}`;
-  if (parsed.kind === 'range') return `@${REF_SCHEME}:range/${parsed.projectId}/${parsed.startMs}-${parsed.endMs}`;
-  const id = parsed.kind === 'scene' ? parsed.sceneId : parsed.id;
-  return `@${REF_SCHEME}:${parsed.kind}/${parsed.projectId}/${id}`;
+  const token = parsed === null
+    ? `@${REF_SCHEME}:unparsed/${sanitizeLabel(String(ref)).slice(0, 64)}`
+    : parsed.kind === 'range'
+      ? `@${REF_SCHEME}:range/${parsed.projectId}/${parsed.startMs}-${parsed.endMs}`
+      : `@${REF_SCHEME}:${parsed.kind}/${parsed.projectId}/${parsed.kind === 'scene' ? parsed.sceneId : parsed.id}`;
+  return '`' + token + '`';
 }
 
-/** 模型可见形态：仿 session-reference 的 markdown mention，便于模型/工具按正则识别。 */
+/** 模型可见形态：行内代码包住稳定 token，避免与宿主 @file 语法冲突。 */
 export function modelMentionFor(ref) {
   const parsed = decodeRef(ref);
   if (parsed === null) return fallbackModelText(ref);
   const target = parsed.kind === 'range'
     ? `${parsed.startMs}-${parsed.endMs}`
     : parsed.kind === 'scene' ? parsed.sceneId : parsed.id;
-  return `@[${parsed.kind}](${REF_SCHEME}:${parsed.kind}/${parsed.projectId}/${target})`;
+  return '`@' + REF_SCHEME + ':' + parsed.kind + '/' + parsed.projectId + '/' + target + '`';
 }
 
 /**
