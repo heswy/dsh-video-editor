@@ -208,6 +208,9 @@ window.__ModuleLoader__.load({
 'video.timeline.trimOut': "调节出点",
 'video.timeline.track': "轨道",
 'video.timeline.speed': "速度",
+'video.timeline.transition': "转场",
+'video.timeline.transitionNone': "无",
+'video.timeline.transitionHelp': "与下一段画面交叉淡入",
 'video.timeline.saving': "正在保存…",
 'video.timeline.hint': "选择片段 · S 切分 · 拖边精调 · Delete 删除",
 'video.timeline.add': "加入时间线",
@@ -482,6 +485,9 @@ window.__ModuleLoader__.load({
 'video.timeline.trimOut': "Trim out",
 'video.timeline.track': "Track",
 'video.timeline.speed': "Speed",
+'video.timeline.transition': "Transition",
+'video.timeline.transitionNone': "None",
+'video.timeline.transitionHelp': "Cross-fade into the next picture",
 'video.timeline.saving': "Saving…",
 'video.timeline.hint': "Select a clip · S to split · drag edges to trim · Delete",
 'video.timeline.add': "Add to timeline",
@@ -4372,6 +4378,10 @@ window.__ModuleLoader__.load({
         ),
         chosen = clips.find((c) => c.clipId === selected),
         activeTrack=data.tracks.find(tr=>tr.trackId===(selectedTrack||chosen?.trackId)),
+        chosenTrack=chosen?data.tracks.find(tr=>tr.trackId===chosen.trackId):null,
+        chosenIndex=chosenTrack?chosenTrack.clips.findIndex(c=>c.clipId===chosen.clipId):-1,
+        chosenNext=chosenIndex>=0?chosenTrack.clips[chosenIndex+1]:null,
+        transitionTarget=chosen&&chosen.kind!=='composition'&&chosenNext&&chosenNext.startFrame===chosen.startFrame+chosen.durationFrames&&(chosenNext.kind==='media'||chosenNext.kind==='image')?chosenNext:null,
         frame = Math.round((scrub?.time??props.time) * 30),
         duration = data.settings.durationFrames,
         zoom = scrub?.zoom ?? drag?.zoom ?? (fit ? Math.max(.05,(viewWidth-gutter-24)/Math.max(1,duration/30)) : manualZoom),
@@ -4586,6 +4596,39 @@ window.__ModuleLoader__.load({
                   ),
                 ),
               ),
+              transitionTarget
+                ? h(
+                    "label",
+                    { title: t("video.timeline.transitionHelp") },
+                    t("video.timeline.transition"),
+                    h(
+                      "select",
+                      {
+                        value: (chosen.outTransition?.durationFrames ?? 0) / 30,
+                        disabled: busy,
+                        "data-transition": "out",
+                        onChange: (e) =>
+                          write([
+                            {
+                              op: "clip.transition",
+                              clipId: chosen.clipId,
+                              type: "crossfade",
+                              durationFrames: Math.round(Number(e.target.value) * 30),
+                            },
+                          ]),
+                      },
+                      [0, 0.25, 0.5, 1]
+                        .filter((seconds) => seconds === 0 || Math.round(seconds * 30) <= Math.floor(Math.min(chosen.durationFrames, chosenNext.durationFrames) / 2))
+                        .map((seconds) =>
+                        h(
+                          "option",
+                          { key: seconds, value: seconds },
+                          seconds === 0 ? t("video.timeline.transitionNone") : seconds + "s",
+                        ),
+                      ),
+                    ),
+                  )
+                : null,
               chosen.kind==='media'?h(React.Fragment,null,
                 ...[['video.audio.volume','volumeDb',-60,12,1],['video.audio.fadeIn','fadeInFrames',0,chosen.durationFrames/30,0.1],['video.audio.fadeOut','fadeOutFrames',0,chosen.durationFrames/30,0.1]].map(([label,key,min,max,step])=>h('label',{key},t(label),h('input',{type:'text',inputMode:'decimal',key:chosen.clipId+':'+key+':'+data.revision,value:levelDrafts[key]??(key==='volumeDb'?(chosen[key]??0):(chosen[key]??0)/30),onChange:e=>setLevelDrafts({...levelDrafts,[key]:e.target.value}),min,max,step,'aria-label':t(label),disabled:busy,onBlur:e=>{const value=Number(e.target.value);if(e.target.value===''||!Number.isFinite(value))return;if((key==='volumeDb'?value:Math.round(value*30))===(chosen[key]??0))return;void write([key==='volumeDb'?{op:'clip.volume',clipId:chosen.clipId,volumeDb:value}:{op:'clip.fade',clipId:chosen.clipId,inFrames:key==='fadeInFrames'?Math.round(value*30):chosen.fadeInFrames??0,outFrames:key==='fadeOutFrames'?Math.round(value*30):chosen.fadeOutFrames??0}]);}}),key==='volumeDb'?'dB':'s')),
                 h('label',null,t('video.audio.gain'),h('input',{type:'text',inputMode:'decimal',key:chosen.trackId+':'+data.revision,value:levelDrafts.gain??data.tracks.find(tr=>tr.trackId===chosen.trackId)?.gainDb??0,onChange:e=>setLevelDrafts({...levelDrafts,gain:e.target.value}),min:-60,max:12,step:1,'aria-label':t('video.audio.gain'),disabled:busy,onBlur:e=>{const gainDb=Number(e.target.value);if(e.target.value!==''&&Number.isFinite(gainDb)&&gainDb!==(data.tracks.find(tr=>tr.trackId===chosen.trackId)?.gainDb??0))void write([{op:'track.update',trackId:chosen.trackId,patch:{gainDb}}]);}}),'dB')):null,

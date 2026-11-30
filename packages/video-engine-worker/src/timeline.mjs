@@ -623,7 +623,16 @@ export function generateComposition(t) {
         attrs = `data-composition-src="scene-${c.clipId}.html" data-composition-id="${c.clipId}" data-media-start="${(c.sourceInFrame ?? 0) / 30}" data-scene-offset="${(c.sourceInFrame ?? 0) / 30}"`;
       }
       const prev = tr.clips[tr.clips.indexOf(c) - 1];
-      if (prev?.outTransition && !tr.hidden) {
+      // A transition fades into the incoming clip's first picture. Media derives
+      // that frame and images use their own bytes; an incoming AI composition has
+      // no derivable frame, so a stale outTransition there is ignored instead of
+      // emitting a missing image. The inspector only offers it for the same
+      // neighbours.
+      if (
+        prev?.outTransition &&
+        !tr.hidden &&
+        (c.kind === "media" || c.kind === "image")
+      ) {
         const fade = prev.outTransition.durationFrames / 30,
           at = c.startFrame / 30 - fade,
           ref = c.kind === "image" ? a.path : `transition-${c.clipId}.png`;

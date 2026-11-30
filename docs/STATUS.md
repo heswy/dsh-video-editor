@@ -6,11 +6,13 @@
 
 分支 `codex/v2-foundation` 起步，决策见 [ADR-0003](adr/0003-unified-scene-editing-model.md)，范围与里程碑见 [2.0 计划](2.0-PLAN.md)。
 
-已完成：DSH 基线对齐 0.2.2-rc.5 / Node.js 24.9；修复 0.2.2 起的更新检查断裂（`BundleInfo.update` 取代 `updatable`、`listVersions` 成功状态为 `listed`）；新增 CI 门禁；场景编辑模型决策。
+已完成：DSH 基线对齐 0.2.2-rc.5 / Node.js 24.9；修复 0.2.2 起的更新检查断裂（`BundleInfo.update` 取代 `updatable`、`listVersions` 成功状态为 `listed`）；新增 CI 门禁；场景编辑模型决策；时间线属性面板提供转场入口（复用引擎 `clip.transition`，仅在相邻下一段为画面/图片时开放，已用真实 Chrome 验收：写入 crossfade、渲染帧红蓝混合、归零移除）。
 
 进行中：timeline `inspect` 暴露场景/元素（M1）；后续为写入与迁移（M2）、画布（M3）、转场与属性（M4）、发行（M5）。字幕复用宿主 `ctx.speechToText`，留 2.1；图像/视频生成与跨平台正式支持不在 2.0。
 
-本分支未替换用户安装、未重启 DSH、未发布，1.0.0 的发行事实仍以下文为准。
+独立验收：真实 Chrome 驱动器驱动时间线属性面板（写入 crossfade、渲染帧红蓝混合、归零移除）；隔离 DSH 0.2.2-rc.5 profile 实装分支 tarball，侧栏加载无控制台错误，`/api/dsh-video/updates` 返回 `current` 而非 `unsupported`/`check-failed`；真实 CLI 0.9.9→1.0.0 升级保留工程 revision 并完成真实抽帧。
+
+本分支未替换用户安装、未重启用户 DSH、未发布，1.0.0 的发行事实仍以下文为准。
 
 ## 1.0.0
 
