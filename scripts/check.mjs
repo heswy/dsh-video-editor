@@ -638,6 +638,17 @@ check('P3-012: read-only preview copy exists at dictionary parity', () => {
   return 'booting/empty/retry keys in both dictionaries; play/pause/seek reused';
 });
 
+check('V1: the timeline inspector exposes clip.transition without a second panel', () => {
+  for (const key of ['video.timeline.transition', 'video.timeline.transitionNone']) {
+    const occurrences = (clientSource.match(new RegExp("'" + key.replace(/\./g, '\\.') + "':", 'g')) || []).length;
+    assert(occurrences === 2, `locale key ${key} must exist in both dictionaries (found ${occurrences})`);
+  }
+  assert(clientSource.includes("chosenNext.kind==='media'||chosenNext.kind==='image'"), 'transition must require an incoming media/image clip');
+  assert(clientSource.includes('op: "clip.transition"'), 'the inspector must use the engine clip.transition operation');
+  assert(clientSource.includes('durationFrames: Math.round(Number(e.target.value) * 30)'), 'transition duration must convert seconds to frames');
+  return 'inspector select writes clip.transition for a media/image neighbour; both dictionaries updated';
+});
+
 check('P2-005 R1: primary button uses existing paired host tokens', () => {
   assert(clientSource.includes('--dsw-alias-label-on-brand') === false, 'primary button still uses the nonexistent label-on-brand token');
   const start = clientSource.indexOf('.dv-button-primary{');
