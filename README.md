@@ -9,7 +9,7 @@
 DeepSeek Harness 内的 AI 视频创作与剪辑工作台。<br>
 右侧对话生成与续改，左侧即时预览，多轨剪辑与 MP4 导出一站完成。
 
-[![npm](https://img.shields.io/npm/v/dsh-video-editor?color=2048ff&style=flat-square)](https://www.npmjs.com/package/dsh-video-editor) [![DSH](https://img.shields.io/badge/DeepSeek_Harness-%E2%89%A50.2.1--rc.2-111111?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness) [![Node](https://img.shields.io/badge/Node.js-22%2B-111111?style=flat-square)](https://nodejs.org/) [![MIT](https://img.shields.io/badge/license-MIT-2048ff?style=flat-square)](LICENSE)
+[![npm](https://img.shields.io/npm/v/dsh-video-editor?color=2048ff&style=flat-square)](https://www.npmjs.com/package/dsh-video-editor) [![DSH](https://img.shields.io/badge/DeepSeek_Harness-%E2%89%A50.2.2--rc.5-111111?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness) [![Node](https://img.shields.io/badge/Node.js-24.9%2B-111111?style=flat-square)](https://nodejs.org/) [![MIT](https://img.shields.io/badge/license-MIT-2048ff?style=flat-square)](LICENSE)
 
 **简体中文** · [English](README.en.md)
 
@@ -32,7 +32,7 @@ DeepSeek Harness 内的 AI 视频创作与剪辑工作台。<br>
 
 ## 安装
 
-需要 **DeepSeek Harness ≥ 0.2.1-rc.2、Node.js ≥ 22、FFmpeg/ffprobe 和 Google Chrome**。
+需要 **DeepSeek Harness ≥ 0.2.2-rc.5、Node.js ≥ 24.9、FFmpeg/ffprobe 和 Google Chrome**。
 
 打开 DSH **插件 → 添加插件**，使用下列任一来源，安装后启用：
 

@@ -27,9 +27,13 @@ export class PluginUpdates{
       if(typeof source!=='string')return this.set('unsupported');
       if(/^(link:|file:|\/|\.|~|[a-z]:[\\/])/i.test(source))return this.set('local');
       let candidate;
-      if(source.startsWith(manifest.name+'@')&&own.updatable&&typeof m.listVersions==='function'&&typeof m.updateBundle==='function'){
+      // DSH 0.2.2-rc.1 replaced BundleInfo.updatable with update:'registry'|'git'.
+      // Keep the legacy boolean as a fallback so an older Host still lists versions.
+      const listsVersions=own.update==='registry'||own.updatable===true;
+      if(source.startsWith(manifest.name+'@')&&listsVersions&&typeof m.listVersions==='function'&&typeof m.updateBundle==='function'){
         const listed=await m.listVersions(manifest.name);
-        if(listed.status!=='accepted')throw new Error('Version lookup unavailable');
+        // 0.2.2 reports a successful list as 'listed'; older Hosts used 'accepted'.
+        if(!listed||!['listed','accepted'].includes(listed.status)||!Array.isArray(listed.versions))throw new Error('Version lookup unavailable');
         const v=listed.versions.find(x=>x.bundle&&!x.incompatible&&!x.deprecated&&!x.prerelease&&newer(x.version,this.version));
         if(v)candidate={version:v.version,kind:'registry',registry:listed.registry};
       }else if(source.startsWith(REPO+'/releases/download/')||/^(?:git\+)?https:\/\/github\.com\/heswy\/dsh-video-editor(?:\.git)?(?:#.*)?$/.test(source)||/^github:heswy\/dsh-video-editor(?:#.*)?$/.test(source)){
