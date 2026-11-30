@@ -4381,7 +4381,7 @@ window.__ModuleLoader__.load({
         chosenTrack=chosen?data.tracks.find(tr=>tr.trackId===chosen.trackId):null,
         chosenIndex=chosenTrack?chosenTrack.clips.findIndex(c=>c.clipId===chosen.clipId):-1,
         chosenNext=chosenIndex>=0?chosenTrack.clips[chosenIndex+1]:null,
-        transitionTarget=chosenNext&&(chosenNext.kind==='media'||chosenNext.kind==='image')?chosenNext:null,
+        transitionTarget=chosen&&chosen.kind!=='composition'&&chosenNext&&chosenNext.startFrame===chosen.startFrame+chosen.durationFrames&&(chosenNext.kind==='media'||chosenNext.kind==='image')?chosenNext:null,
         frame = Math.round((scrub?.time??props.time) * 30),
         duration = data.settings.durationFrames,
         zoom = scrub?.zoom ?? drag?.zoom ?? (fit ? Math.max(.05,(viewWidth-gutter-24)/Math.max(1,duration/30)) : manualZoom),
@@ -4606,17 +4606,20 @@ window.__ModuleLoader__.load({
                       {
                         value: (chosen.outTransition?.durationFrames ?? 0) / 30,
                         disabled: busy,
+                        "data-transition": "out",
                         onChange: (e) =>
                           write([
                             {
                               op: "clip.transition",
                               clipId: chosen.clipId,
-                              type: "fade",
+                              type: "crossfade",
                               durationFrames: Math.round(Number(e.target.value) * 30),
                             },
                           ]),
                       },
-                      [0, 0.25, 0.5, 1].map((seconds) =>
+                      [0, 0.25, 0.5, 1]
+                        .filter((seconds) => seconds === 0 || Math.round(seconds * 30) <= Math.floor(Math.min(chosen.durationFrames, chosenNext.durationFrames) / 2))
+                        .map((seconds) =>
                         h(
                           "option",
                           { key: seconds, value: seconds },

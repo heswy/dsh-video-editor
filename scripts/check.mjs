@@ -643,10 +643,13 @@ check('V1: the timeline inspector exposes clip.transition without a second panel
     const occurrences = (clientSource.match(new RegExp("'" + key.replace(/\./g, '\\.') + "':", 'g')) || []).length;
     assert(occurrences === 2, `locale key ${key} must exist in both dictionaries (found ${occurrences})`);
   }
+  assert(clientSource.includes("chosenNext.startFrame===chosen.startFrame+chosen.durationFrames"), 'transition must require an adjacent incoming clip');
   assert(clientSource.includes("chosenNext.kind==='media'||chosenNext.kind==='image'"), 'transition must require an incoming media/image clip');
+  assert(clientSource.includes("chosen.kind!=='composition'"), 'transition must not start on an AI composition clip');
   assert(clientSource.includes('op: "clip.transition"'), 'the inspector must use the engine clip.transition operation');
+  assert(clientSource.includes('type: "crossfade"'), 'the engine accepts only the crossfade type');
   assert(clientSource.includes('durationFrames: Math.round(Number(e.target.value) * 30)'), 'transition duration must convert seconds to frames');
-  return 'inspector select writes clip.transition for a media/image neighbour; both dictionaries updated';
+  return 'inspector select writes an adjacent crossfade for media/image neighbours; both dictionaries updated';
 });
 
 check('P2-005 R1: primary button uses existing paired host tokens', () => {
